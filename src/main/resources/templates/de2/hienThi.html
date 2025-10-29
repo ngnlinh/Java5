@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Thêm đơn hàng</h2>
+<form action="/de2/add" method="post" th:object="${dh}">
+    Ten khach hang:<input type="text" th:field="*{tenKhachHang}"><i th:errors="*{tenKhachHang}"></i><br>
+    Số lượng đặt:<input type="text" th:field="*{soLuongDat}"><i th:errors="*{soLuongDat}"></i><br>
+    Trạng thái: Còn hàng: <input type="radio" th:field="*{trangThai}" value="true">
+    Hết hàng:<input type="radio" th:field="*{trangThai}"value="false"><i th:errors="*{trangThai}"></i><br>
+    Sản phẩm:
+    <select th:field="*{sanPham}">
+        <option value="..."></option>
+        <th:block th:each="sanPham : ${listSanPham}">
+            <option th:value="${sanPham.id}" th:text="${sanPham.tenSanPham}"></option>
+        </th:block>
+    </select>
+    <i th:errors="*{sanPham}"></i>
+    <br>
+    <button>Save</button>
+</form>
+Bảng thông tin
+<table>
+    <thead>
+    <th>Id</th>
+    <th>Ten khach hang</th>
+    <th>So luong dat</th>
+    <th>San pham</th>
+    <th>Trang thai</th>
+    </thead>
+    <tbody>
+    <th:block th:each="donHang : ${listDonHang}">
+        <tr>
+            <td th:text="${donHang.id}"></td>
+            <td th:text="${donHang.tenKhachHang}"></td>
+            <td th:text="${donHang.soLuongDat}"></td>
+            <td th:text="${donHang.sanPham.tenSanPham}"></td>
+            <td th:text="${donHang.trangThai == true ? 'Con hang' : 'Het hang'}"></td>
+            <td>
+                <a th:href="@{|/de2/delete?id=${donHang.id}|}">Delete</a>
+                <a th:href="@{|/de2/view-update/${donHang.id}|}">View update</a>
+                <a th:href="@{|/de2/detail/${donHang.id}|}">Detail</a>
+
+            </td>
+        </tr>
+    </th:block>
+    </tbody>
+</table>
+</body>
+</html>

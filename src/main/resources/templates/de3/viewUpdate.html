@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Sua thong tin</h2>
+<form action="/de3/update" method="post" th:object="${datPhong}">
+    Ten khach hang: <input type="text" th:field="*{tenKhachHang}">
+    <i th:errors="*{tenKhachHang}"></i>
+    <br>
+    So dem dat: <input type="text" th:field="*{soDemDat}">
+    <i th:errors="*{soDemDat}"></i>
+    <br>
+    Trang thai: Con phong: <input type="radio" th:field="*{trangThai}" value="true">
+    Het phong: <input type="radio" th:field="*{trangThai}" value="false">
+    <i th:errors="*{trangThai}"></i>
+    <br>
+    Phong:
+    <select th:field="*{phong}">
+        <option value="">...</option>
+        <th:block th:each="phong :${listPhong}">
+            <option th:value="${phong.id}" th:text="${phong.tenPhong}"></option>
+        </th:block>
+    </select>
+    <br>
+    <button>Save</button>
+</form>
+</body>
+</html>

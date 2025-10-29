@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Tìm kiếm</h2>
+<form action="/de3/tim-kiem" method="get">
+    Từ số đêm:<input type="number" name="min">
+    Đến số đêm:<input type="number" name="max"><br>
+
+    Phòng:
+    <select name="tenPhong">
+        <option value="">--Chọn phòng--</option>
+        <th:block th:each="phong : ${listPhong}">
+            <option th:value="${phong.tenPhong}" th:text="${phong.tenPhong}"></option>
+        </th:block>
+    </select>
+
+    <button type="submit">Search</button>
+</form>
+
+<form action="/de3/tim-kiem-1" method="get">
+    Tên khách hàng:<input type="text" name="tenKhachHang"><br>
+    <button>Tìm</button>
+</form>
+<h2>Them thong tin</h2>
+<form action="/de3/add" method="post" th:object="${dp}">
+    Ten khach hang: <input type="text" th:field="*{tenKhachHang}">
+    <i th:errors="*{tenKhachHang}"></i>
+    <br>
+    So dem dat: <input type="text" th:field="*{soDemDat}">
+    <i th:errors="*{soDemDat}"></i>
+    <br>
+    Trang thai: Con phong: <input type="radio" th:field="*{trangThai}" value="true">
+    Het phong: <input type="radio" th:field="*{trangThai}" value="false">
+    <i th:errors="*{trangThai}"></i>
+    <br>
+    Phong:
+    <select th:field="*{phong}">
+        <option value="">...</option>
+        <th:block th:each="phong :${listPhong}">
+            <option th:value="${phong.id}" th:text="${phong.tenPhong}"></option>
+        </th:block>
+    </select>
+    <br>
+    <button>Save</button>
+</form>
+<h2>Bang thong tin</h2>
+<table>
+    <thead>
+    <th>Id</th>
+    <th>Ten khach hang</th>
+    <th>So dem dat</th>
+    <th>Trang thai</th>
+    <th>Phong</th>
+    </thead>
+    <tbody>
+        <th:block th:each="datPhong :${listDatPhong}">
+            <tr>
+                <td th:text="*{datPhong.id}"></td>
+                <td th:text="*{datPhong.tenKhachHang}"></td>
+                <td th:text="*{datPhong.soDemDat}"></td>
+                <td th:text="*{datPhong.trangThai == true ? 'Con phong' : 'Het phong'}"></td>
+                <td th:text="*{datPhong.phong.tenPhong}"></td>
+                <td>
+                    <a th:href="@{|/de3/view-update/*{datPhong.id}|}">View update</a>
+                    <a th:href="@{|/de3/delete?id=*{datPhong.id}|}">Delete</a>
+                    <a th:href="@{|/de3/detail/*{datPhong.id}|}">Detail</a>
+                </td>
+            </tr>
+
+        </th:block>
+    </tbody>
+</table>
+
+</body>
+</html>

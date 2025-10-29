@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Bang thong tin</h2>
+<table>
+    <thead>
+    <th>Id</th>
+    <th>Ten khach hang</th>
+    <th>So dem dat</th>
+    <th>Trang thai</th>
+    <th>Phong</th>
+    </thead>
+    <tbody>
+    <th:block th:each="datPhong :${listDatPhong}">
+        <tr>
+            <td th:text="*{datPhong.id}"></td>
+            <td th:text="*{datPhong.tenKhachHang}"></td>
+            <td th:text="*{datPhong.soDemDat}"></td>
+            <td th:text="*{datPhong.trangThai == true ? 'Con phong' : 'Het phong'}"></td>
+            <td th:text="*{datPhong.phong.tenPhong}"></td>
+        </tr>
+    </th:block>
+    </tbody>
+</table>
+<div>
+    <a th:if="${currentPage > 0}" th:href="@{/de3/phan-trang(page=${currentPage - 1})}">Trang trước</a>
+    <span>Trang [[${currentPage + 1}]] / [[${totalPages}]]</span>
+    <a th:if="${currentPage + 1 < totalPages}" th:href="@{/de3/phan-trang(page=${currentPage + 1})}">Trang sau</a>
+</div>
+
+</body>
+</html>

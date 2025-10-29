@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Thông tin chi tiết</h2>
+<p>Id:<span th:text="*{datPhong.id}"></span> </p>
+<p>Tên khach hàng:<span th:text="*{datPhong.tenKhachHang}"></span> </p>
+<p>Số đếm đặt:<span th:text="*{datPhong.soDemDat}"></span> </p>
+<p>Trang thái:<span th:text="*{datPhong.trangThai} ? 'Con phong' : 'Het phong'"></span> </p>
+<p>Phong:<span th:text="*{datPhong.phong.tenPhong}"></span> </p>
+
+</body>
+</html>

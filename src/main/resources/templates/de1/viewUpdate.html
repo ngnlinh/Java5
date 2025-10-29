@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Sửa nhân viên</h2>
+
+<form action="/de1/update" method="post" th:object="${nhanVien}">
+    ID:
+    <input type="text" th:field="*{id}" readonly><br>
+
+    Mã nhân viên:
+    <input type="text" th:field="*{maNhanVien}"><i th:errors="*{maNhanVien}"></i><br>
+
+    Họ tên:
+    <input type="text" th:field="*{hoTen}"><i th:errors="*{hoTen}"></i><br>
+
+    Giới tính:
+    Nam <input type="radio" th:field="*{gioiTinh}" value="true">
+    Nữ <input type="radio" th:field="*{gioiTinh}" value="false"><br>
+
+    Email:
+    <input type="text" th:field="*{email}"><i th:errors="*{email}"></i><br>
+
+    Số điện thoại:
+    <input type="text" th:field="*{soDienThoai}"><i th:errors="*{soDienThoai}"></i><br>
+
+    Chức vụ:
+    <select th:field="*{chucVu.id}">
+        <option th:each="cv : ${listChucVu}"
+                th:value="${cv.id}"
+                th:text="${cv.tenChucVu}">
+        </option>
+    </select>
+    <i th:errors="*{chucVu}"></i><br>
+
+    <button type="submit">Save</button>
+</form>
+
+</body>
+</html>

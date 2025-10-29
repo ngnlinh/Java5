@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Thông tin nhân viên chi tiết</h2>
+<p>ID:<span th:text="${nhanVien.id}"></span></p>
+<p>Mã nhân viên:<span th:text="${nhanVien.maNhanVien}"></span></p>
+<p>Họ tên:<span th:text="${nhanVien.hoTen}"></span></p>
+<p>Giới tính:<span th:text="${nhanVien.gioiTinh} ? 'Nam' : 'Nữ'"></span></p>
+<p>Email:<span th:text="${nhanVien.email}"></span></p>
+<p>Số điện thoại:<span th:text="${nhanVien.soDienThoai}"></span></p>
+<p>Chức vụ:<span th:text="${nhanVien.chucVu.tenChucVu}"></span></p>
+</body>
+</html>

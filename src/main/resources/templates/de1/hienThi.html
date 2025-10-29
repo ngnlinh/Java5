@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Tìm kiếm</h2>
+<form action="/de1/tim-kiem" method="get">
+    <input type="text" name="hoTen">
+    <button type="submit">Tìm kiếm</button>
+</form>
+<h2>Sắp xếp</h2>
+Sap xep theo:
+<form action="/de1/sap-xep" method="get">
+    Truong:
+    <select name="truongSapXep">
+        <option value="hoTen">Ten</option>
+    </select>
+    <button type="submit">Sắp xếp</button>
+</form>
+<h2>Thêm nhân viên</h2>
+<form action="/de1/add" method="post" th:object="${nv}">
+    Mã nhân viên:<input type="text" th:field="*{maNhanVien}"><i th:errors="*{maNhanVien}"></i><br>
+    Họ tên:<input type="text" th:field="*{hoTen}"><i th:errors="*{hoTen}"></i><br>
+    Giới tính: Nam <input type="radio" th:field="*{gioiTinh}" value="true">
+    Nữ <input type="radio" th:field="*{gioiTinh}" value="false"><i th:errors="*{gioiTinh}"></i><br>
+    Email:<input type="text" th:field="*{email}"><i th:errors="*{email}"></i><br>
+    Số điện thoại:<input type="text" th:field="*{soDienThoai}"><i th:errors="*{soDienThoai}"></i><br>
+    Chức vụ:
+    <select th:field="*{chucVu}">
+        <option value="">...</option>
+        <th:block th:each="chucVu :${listChucVu}">
+            <option th:value="${chucVu.id}" th:text="${chucVu.tenChucVu}"></option>
+        </th:block>
+    </select>
+    <i th:errors="*{chucVu}"></i>
+    <br>
+    <button>Save</button>
+</form>
+<h2>Bảng thông tin nhân viên</h2>
+<table>
+    <thead>
+    <th>Id</th>
+    <th>Mã nhân viên</th>
+    <th>Họ tên</th>
+    <th>Giới tính</th>
+    <th>Email</th>
+    <th>Số điện thoại</th>
+    <th>Chức vụ</th>
+    </thead>
+    <tbody>
+    <th:block th:each="nhanVien : ${listNhanVien}">
+        <tr>
+            <td th:text="${nhanVien.id}"></td>
+            <td th:text="${nhanVien.maNhanVien}"></td>
+            <td th:text="${nhanVien.hoTen}"></td>
+            <td th:text="${nhanVien.gioiTinh == true ? 'Nam':'Nữ'}"></td>
+            <td th:text="${nhanVien.email}"></td>
+            <td th:text="${nhanVien.soDienThoai}"></td>
+            <td th:text="${nhanVien.chucVu.tenChucVu}"></td>
+            <td>
+                <a th:href="@{|/de1/view-update/*{nhanVien.id}|}">View update</a>
+                <a th:href="@{|/de1/detail/*{nhanVien.id}|}">Detail</a>
+                <a th:href="@{|/de1/delete?id=*{nhanVien.id}|}">Delete</a>
+
+            </td>
+        </tr>
+    </th:block>
+    </tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Sửa thông tin</h2>
+<form action="/de2/update" method="post" th:object="${donHang}">
+    Id:<input type="text" th:field="*{id}" readonly><br>
+    Ten khach hang: <input type="text" th:field="*{tenKhachHang}"><i th:errors="*{tenKhachHang}"></i>
+    <br>
+    Số lượng đặt: <input type="text" th:field="*{soLuongDat}"><i th:errors="*{soLuongDat}"></i>
+    <br>
+    Trạng thái: Còn hàng: <input type="radio" th:field="*{trangThai}" value="true">
+    Hết hàng: <input type="radio" th:field="*{trangThai}" value="false"><i th:errors="*{trangThai}"></i>
+    <br>
+    Sản phẩm:
+    <select th:field="*{sanPham}">
+        <th:block th:each="sanPham :${listSanPham}">
+            <option th:value="${sanPham.id}" th:text="${sanPham.tenSanPham}"></option>
+        </th:block>
+    </select>
+    <i th:errors="*{sanPham}"></i>
+    <br>
+    <button>Save</button>
+</form>
+</body>
+</html>
